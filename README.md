@@ -1,34 +1,49 @@
-# CarScan AI
+# CarScan AI — Mobile Application
 
-An AI-powered vehicle damage detection and repair cost estimation platform with a React Native mobile app and FastAPI backend.
+<p align="left">
+  <img src="https://img.shields.io/badge/Mobile-Expo%20%2B%20React%20Native-000020?style=flat-square&logo=expo&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Language-TypeScript%20%2B%20Python-3178C6?style=flat-square&logo=typescript&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Backend-FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Vision-YOLOv8-00D4AA?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Agents-LangGraph-1C3C3C?style=flat-square"/>
+</p>
+
+**CarScan AI (Mobile)** is a mobile-first vehicle damage detection and AI repair cost estimation platform built with an **Expo / React Native** mobile app and a containerized **FastAPI** backend. It pairs **YOLOv8** computer vision with a 4-agent **LangChain + LangGraph** pipeline, real-time Server-Sent Events (SSE) streaming, and downloadable PDF reports.
+
+> Looking for the standalone web version? See [`carscan-ai-web`](https://github.com/PradeepSomannavar/carscan-ai-web).
+
+---
 
 ## Overview
 
-CarScan AI automates the insurance adjustment workflow by combining:
-- **Computer Vision** (YOLOv8) for real-time car damage detection from uploaded images
-- **AI Multi-Agent Pipeline** (LangChain + LangGraph) for intelligent repair cost estimation with live web search
-- **PDF Report Generation** for professional damage reports and cost estimates
-- **Mobile-First Design** via Expo/React Native with tab navigation
+CarScan AI automates the insurance adjustment workflow on mobile devices by combining:
+
+- **Computer Vision (YOLOv8):** Real-time detection of 8 vehicle damage classes from camera captures or gallery uploads.
+- **Multi-Agent Cost Estimation (LangChain + LangGraph):** Automated Search, Reader, Writer, and Critic agents that research live part prices and validate repair estimates.
+- **Real-Time Streaming (SSE):** Live agent execution logs and pipeline progress updates streamed to the mobile client.
+- **PDF Report Generation:** Professional damage assessment and itemized cost estimate PDFs.
+- **Mobile-First UX:** Cross-platform Expo / React Native app with tab navigation, custom design system, and persistent local settings.
+
+---
 
 ## Architecture
 
-```
+```text
 ┌─────────────────────────────────────────────────────┐
-│                    CarScan AI                       │
+│                 CarScan AI (Mobile)                 │
 ├──────────────────────┬──────────────────────────────┤
-│     Backend          │      Mobile App              │
-│    (FastAPI)         │   (Expo / React Native)      │
+│   Backend (FastAPI)  │  Mobile App (Expo / RN)      │
 │                      │                              │
 │  • YOLOv8 Detection  │  • Dashboard                 │
-│  • LangChain Agents  │  • Camera/Image Upload       │
-│  • PDF Generation    │  • Damage Detection w/ AI    │
-│  • SSE Streaming     │  • Cost Estimation Pipeline  │
-│                      │  • Settings & Configuration  │
+│  • 4-Agent LangGraph │  • Camera / Gallery Upload   │
+│  • PDF Generation    │  • Annotated Damage Viewer   │
+│  • SSE Streaming     │  • Live Cost Pipeline View   │
+│  • Docker Ready      │  • Settings & API Config     │
 └──────────┬───────────┴────────────┬─────────────────┘
            │                        │
            ▼                        ▼
    ┌──────────────┐         ┌──────────────┐
-   │  Models      │         │  Components  │
+   │  Models      │         │  UI Library  │
    │  (best.pt)   │         │  • Buttons   │
    └──────────────┘         │  • Cards     │
                             │  • Badges    │
@@ -38,152 +53,130 @@ CarScan AI automates the insurance adjustment workflow by combining:
                             └──────────────┘
 ```
 
+---
+
 ## Features
 
 ### Damage Detection
-- Capture or upload car photos via mobile camera or gallery
-- YOLOv8 model detects 8 damage types: doors, windows, headlights, mirrors, dents, hoods, bumpers, windshields
-- Color-coded bounding box annotations with confidence scores
-- Severity classification: Minor, Moderate, Critical
-- Full-screen image viewer with toggle between original and annotated views
+- Capture or upload car photos via mobile camera or photo library
+- YOLOv8 model detects **8 damage classes**: doors, windows, headlights, mirrors, dents, hoods, bumpers, and windshields
+- Color-coded bounding box annotations with per-detection confidence scores
+- Severity classification: **Minor**, **Moderate**, **Critical**
+- Full-screen image viewer toggling between original and annotated views
 
-### Cost Estimation
-- Upload damage report PDFs for automated cost analysis
-- **Search Agent**: Uses Tavily API to find real-time part prices
-- **Reader Agent**: Scrapes automotive pricing sites for detailed data
-- **Writer Agent**: Generates itemized estimates with OEM and aftermarket pricing
-- **Critic Agent**: Validates estimates for realism and flags unrealistic pricing
-- Live pipeline progress tracker with expandable agent log
+### Multi-Agent Cost Estimation
+- Upload damage report PDFs for automated repair cost analysis
+- **Search Agent:** Uses Tavily API to discover real-time replacement part pricing
+- **Reader Agent:** Scrapes automotive pricing sources for structured cost data
+- **Writer Agent:** Compiles itemized estimates covering OEM and aftermarket options
+- **Critic Agent:** Audits estimates for realism and flags outliers
+- Live pipeline progress tracker with expandable agent logs over SSE
 
-### Mobile UI
-- Bottom tab navigation: Dashboard, Scan, Estimates, Settings
-- Professional design system with teal accent (#00D4AA) and deep blue primary (#1E3A5F)
-- Component library: Buttons (4 variants), Cards, InputFields, Badges, ProgressBars, StatCards, Toasts
-- Animated transitions with react-native-reanimated
-- Persistent settings with AsyncStorage
+### Mobile UI & Design System
+- Bottom tab navigation: **Dashboard**, **Scan**, **Estimates**, **Settings**
+- Design palette: Deep Blue primary (`#1E3A5F`), Electric Teal accent (`#00D4AA`), semantic status colors
+- Reusable components: `Button` (4 variants), `Card`, `InputField`, `Badge`, `ProgressBar`, `StatCard`, `ToastNotifier`
+- Smooth animations with `react-native-reanimated` and persistent settings via `AsyncStorage`
+
+---
 
 ## Tech Stack
 
 | Layer | Technology |
-|-------|------------|
-| **Backend** | Python, FastAPI, Uvicorn |
+|---|---|
+| **Backend** | Python, FastAPI, Uvicorn, Docker |
 | **CV Model** | YOLOv8 (Ultralytics), OpenCV |
 | **AI Agents** | LangChain, LangGraph, Groq (Llama 3.3) / Google Gemini |
-| **Search** | Tavily API, BeautifulSoup |
+| **Search & Scraping** | Tavily API, BeautifulSoup |
 | **PDF** | ReportLab, pdfplumber |
 | **Mobile** | Expo, React Native, TypeScript |
 | **Navigation** | Expo Router (Tabs) |
-| **Animations** | react-native-reanimated |
-| **Storage** | @react-native-async-storage |
+| **Animations & Storage** | `react-native-reanimated`, `@react-native-async-storage` |
+
+---
 
 ## Project Structure
 
-```
-Proj-Main-Backup/
-├── main.py                 # FastAPI backend
-├── cost_agents.py          # LangChain agents (search, reader, writer, critic)
+```text
+carscan-ai-mobile/
+├── main.py                 # FastAPI backend & SSE endpoints
+├── cost_agents.py          # LangChain/LangGraph agents (search, reader, writer, critic)
 ├── tools.py                # Tavily search and URL scraping tools
+├── storage.py              # Report & artifact storage utilities
 ├── requirements.txt        # Python dependencies
-├── .env                    # API keys
-│
+├── Dockerfile              # Container build configuration
+├── .env.example            # Environment variable template
 ├── models/
-│   └── best.pt             # YOLOv8 detection model
-│
-├── reports/                # Generated PDFs
-│
-├── static/                 # Legacy HTML (served by FastAPI fallback)
-│   └── index.html
-│
-└── mobile/                 # React Native app
-    ├── app/
-    │   ├── _layout.tsx     # Tab navigation root
-    │   ├── index.tsx       # Dashboard screen
-    │   ├── detect.tsx      # Scan & detection screen
-    │   ├── estimate.tsx    # Cost estimation screen
-    │   └── settings.tsx    # Settings screen
-    ├── components/
-    │   ├── Button.tsx      # 4-variant button component
-    │   ├── Card.tsx        # Card with optional header
-    │   ├── InputField.tsx  # Labeled text input
-    │   ├── Badge.tsx       # Color-coded status pills
-    │   ├── ProgressBar.tsx # Progress indicator
-    │   ├── StatCard.tsx    # Dashboard stat cards
-    │   └── ToastNotifier.tsx
-    ├── constants/
-    │   ├── theme.ts        # Design tokens (colors, fonts, spacing)
-    │   └── api.ts          # API endpoint configuration
-    └── hooks/
-        └── useToast.ts     # Toast notification system
+│   └── best.pt             # Trained YOLOv8 detection weights
+└── static/                 # Fallback web assets served by FastAPI
 ```
+
+---
 
 ## Setup & Installation
 
-### Backend
+### 1. Clone the Repository
 
-1. **Create virtual environment:**
-   ```bash
-   python -m venv venv
-   .\venv\Scripts\activate    # Windows
-   source venv/bin/activate   # macOS/Linux
-   ```
+```bash
+git clone https://github.com/PradeepSomannavar/carscan-ai-mobile.git
+cd carscan-ai-mobile
+```
 
-2. **Install dependencies:**
-   ```bash
-   pip install -r requirements.txt
-   ```
+### 2. Backend Setup (FastAPI)
 
-3. **Configure `.env`:**
-   ```env
-   GOOGLE_API_KEY=your_gemini_api_key
-   TAVILY_API_KEY=your_tavily_api_key
-   GROQ_API_KEY=your_groq_api_key
-   ```
+```bash
+python -m venv venv
+.\venv\Scripts\activate    # Windows
+# source venv/bin/activate # macOS / Linux
 
-4. **Start server:**
-   ```bash
-   python main.py
-   ```
-   Access at `http://localhost:8000`
+pip install -r requirements.txt
+```
 
-### Mobile App
+Copy `.env.example` to `.env` and add your keys:
 
-1. **Navigate and install:**
-   ```bash
-   cd mobile
-   npm install
-   ```
+```env
+GOOGLE_API_KEY=your_gemini_api_key
+TAVILY_API_KEY=your_tavily_api_key
+GROQ_API_KEY=your_groq_api_key
+```
 
-2. **Configure API URL** in `mobile/constants/api.ts`:
-   ```ts
-   // Windows PC IP (run ipconfig)
-   const BASE_URL = 'http://192.168.x.x:8000';
-   // Android Emulator
-   const BASE_URL = 'http://10.0.2.2:8000';
-   ```
+Start the backend server:
 
-3. **Start Expo:**
-   ```bash
-   npm start
-   ```
-   Scan QR code with Expo Go or run:
-   ```bash
-   npm run android
-   ```
+```bash
+python main.py
+```
+
+The API will run at `http://localhost:8000`.
+
+### 3. Mobile Client Configuration
+
+Point the Expo / React Native client's `BASE_URL` to your backend host:
+
+```ts
+// Physical device on local network (run ipconfig / ifconfig)
+const BASE_URL = 'http://192.168.x.x:8000';
+// Android Emulator
+const BASE_URL = 'http://10.0.2.2:8000';
+```
+
+---
 
 ## API Endpoints
 
 | Method | Endpoint | Description |
-|--------|----------|-------------|
-| `POST` | `/detect` | Upload image + vehicle info, return detections |
-| `POST/GET` | `/generate-report` | Generate PDF damage report |
-| `POST` | `/estimate-cost` | Upload PDFs to start cost pipeline |
-| `GET` | `/estimate-stream/{id}` | SSE stream for pipeline progress |
-| `POST/GET` | `/download-cost-report/{id}` | Download cost estimate PDF |
+|---|---|---|
+| `POST` | `/detect` | Upload image + vehicle info, return YOLOv8 detections |
+| `POST` / `GET` | `/generate-report` | Generate downloadable PDF damage report |
+| `POST` | `/estimate-cost` | Upload damage PDF to start multi-agent cost pipeline |
+| `GET` | `/estimate-stream/{id}` | SSE stream for real-time agent pipeline progress |
+| `POST` / `GET` | `/download-cost-report/{id}` | Download itemized cost estimate PDF |
+
+---
 
 ## Detection Classes
 
-| Class | Color |
-|-------|-------|
+| Class | Bounding Box Color |
+|---|---|
 | Damaged Door | Red |
 | Damaged Window | Blue |
 | Damaged Headlight | Orange |
@@ -191,21 +184,11 @@ Proj-Main-Backup/
 | Dent | Green |
 | Damaged Hood | Purple |
 | Damaged Bumper | Yellow |
-| Damaged Wind Shield | Purple |
+| Damaged Windshield | Purple |
 
-## Design System
+---
 
-### Colors
-- **Primary**: Deep Blue `#1E3A5F` — trust, professionalism
-- **Accent**: Electric Teal `#00D4AA` — AI/tech, CTAs
-- **Success**: `#22C55E` | **Warning**: `#F59E0B` | **Error**: `#EF4444`
-- **Background**: `#FAFBFC` with white cards
+## Author
 
-### Components
-- **Button**: Primary (solid teal), Secondary (outlined), Ghost (text), Destructive (red)
-- **Card**: White background, 8px radius, subtle shadow, optional header with icon
-- **Badge**: Severity pills (green→yellow→orange→red), status indicators
-- **InputField**: Labeled inputs with error states and focus rings
-- **ProgressBar**: Configurable height and color
-- **StatCard**: Dashboard metric cards with icon, value, label
-- **Toast**: Slide-in notifications with auto-dismiss (4s)
+**Pradeep Somannavar**  
+[GitHub](https://github.com/PradeepSomannavar) · [carscan-ai-mobile](https://github.com/PradeepSomannavar/carscan-ai-mobile)
