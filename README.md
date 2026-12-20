@@ -40,19 +40,23 @@ flowchart LR
         LLM["LLM Router (get_llm)<br/>Groq Llama 3.3 -> Gemini Fallback"]
 
         A1 --> A2 --> A3 --> A4
-        LLM -.-> A1 & A2 & A3 & A4
+        LLM -.-> A1
+        LLM -.-> A2
+        LLM -.-> A3
+        LLM -.-> A4
     end
 
     subgraph Cloud["Cloud Persistence (storage.py)"]
-        CLD["Cloudinary<br/>(Images & PDFs)"]
+        CLD["Cloudinary<br/>(Images and PDFs)"]
         SUP["Supabase<br/>(Scan Records DB)"]
     end
 
-    CAM -->|Multipart Upload| DET --> VIEW
-    DET --> CLD & SUP
+    CAM -->|"Multipart Upload"| DET --> VIEW
+    DET --> CLD
+    DET --> SUP
     VIEW --> REP --> DL
     EST --> A1
-    A4 -->|Progress & Result| SSE --> LIVE
+    A4 -->|"Progress and Result"| SSE --> LIVE
     LIVE --> CDL --> DL
 ```
 
